@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Adrián Fernández López
 
-## Getting Started
-
-First, run the development server:
+Next.js (App Router) + TypeScript + Tailwind CSS 4 + Motion. Everything is statically generated and ready for Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Add a project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create one file in `content/projects/`, for example `my-project.mdx`. The file name becomes the URL (`/projects/my-project`). It appears in the gallery automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```mdx
+---
+title: "Churn prediction for a telecom operator"
+summary: "One or two sentences used as the abstract on the card and the page."
+tags: ["Classification", "XGBoost", "Python"]
+repo: "https://github.com/adrian-fzl-data/my-project"
+image: "/projects/my-project.png"
+imageCaption: "Optional text shown under the figure (Fig. 1)."
+status: complete        # placeholder | in-progress | complete
+date: 2026-03-01
+---
 
-## Learn More
+## Problem
+...
+## Data
+...
+## Techniques and tools
+...
+## Results
+...
+```
 
-To learn more about Next.js, take a look at the following resources:
+- Use `##` headings. They get numbered automatically and fill the "Contents" list in the margin. The four above are the suggested structure, but you can add more.
+- Put the image in `public/projects/` (PNG, JPG, WebP or SVG, ideally 8:5, e.g. 1600×1000) and reference it as `/projects/<file>`.
+- Tables, lists, code blocks and blockquotes (rendered as margin notes) work in the body.
+- Article numbers (No. 01, 02…) follow date order from the oldest, so existing numbers never change.
+- `status: placeholder` hides the page from Google and from the sitemap. Delete `example-project.mdx` when you have real projects.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Change the CV
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Replace `public/cv.pdf` with your file, keeping the name. The button text ("PDF · 1 page") lives in `content/dictionaries/en.ts` (`cvMeta`); update it if the page count changes.
 
-## Deploy on Vercel
+## Edit the texts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All site copy is in `content/dictionaries/en.ts` (home text, buttons, labels, footer). Edit values there; nothing else needs to change.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To add Spanish later: copy that file to `es.ts`, translate it, and register it in `lib/i18n.ts`. Components already read their copy through `getDictionary()`.
+
+Other places you may want to touch:
+
+| What | Where |
+| --- | --- |
+| GitHub / LinkedIn URLs | `lib/site.ts` |
+| Colours (light and dark) | top of `app/globals.css` |
+| Fonts | `app/layout.tsx` (Fraunces, JetBrains Mono via `next/font`) |
+| Hero figure data | `lib/figure.ts` |
+| Open Graph image design | `lib/og.tsx` |
+
+## Deploy
+
+Push to GitHub and import the repository in Vercel. Optionally set `NEXT_PUBLIC_SITE_URL` (e.g. `https://yourdomain.com`) so canonical links and the Open Graph image use your domain; on Vercel it falls back to the production URL automatically.
+
+## Quality checks
+
+`scripts/shots.mjs` takes Playwright screenshots (390px and 1440px, light and dark) of every page against a running server (`npm run build && npm start`, then `node scripts/shots.mjs`). Lighthouse: `npx lighthouse http://localhost:3000 --view`.

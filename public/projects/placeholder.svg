@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Placeholder figure: horizontal bars of feature importance beside a calibration curve">
+  <rect width="1200" height="750" fill="#ece7da"/>
+  <g stroke="#1b1914" stroke-opacity=".14" stroke-width="1">
+    <path d="M80 120H1120M80 250H1120M80 380H1120M80 510H1120M80 640H1120"/>
+  </g>
+  <g font-family="ui-monospace,Consolas,monospace" font-size="20" fill="#665e51">
+    <text x="80" y="86">feature importance</text>
+    <text x="700" y="86">calibration</text>
+  </g>
+  <g fill="#1b1914">
+    <rect x="80" y="130" width="470" height="26"/>
+    <rect x="80" y="196" width="390" height="26"/>
+    <rect x="80" y="262" width="300" height="26"/>
+    <rect x="80" y="328" width="210" height="26"/>
+    <rect x="80" y="394" width="150" height="26"/>
+    <rect x="80" y="460" width="96" height="26"/>
+    <rect x="80" y="526" width="58" height="26"/>
+  </g>
+  <rect x="80" y="130" width="470" height="26" fill="#b03820"/>
+  <path d="M700 640V120M700 640H1120" stroke="#1b1914" stroke-width="2" fill="none"/>
+  <path d="M700 640L1120 120" stroke="#1b1914" stroke-opacity=".3" stroke-dasharray="6 8" fill="none"/>
+  <path d="M700 636C760 600 800 560 850 470S980 260 1120 130" stroke="#b03820" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g fill="#1b1914">
+    <circle cx="740" cy="598" r="6"/><circle cx="790" cy="540" r="6"/><circle cx="850" cy="486" r="6"/>
+    <circle cx="905" cy="390" r="6"/><circle cx="960" cy="326" r="6"/><circle cx="1020" cy="226" r="6"/><circle cx="1085" cy="152" r="6"/>
+  </g>
+</svg>

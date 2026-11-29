@@ -1,0 +1,81 @@
+---
+title: "NTT Tourism: an early warning for crowded days in Asturias"
+summary: "A team hackathon project that forecasts, zone by zone and day by day, how many leisure visitors will reach Asturias compared with a normal day, and shows it as a traffic light on a map."
+tags: ["Forecasting", "XGBoost", "Mobility data", "Python", "Leaflet"]
+repo: "https://github.com/TalentUO/TalentUO"
+image: "/projects/ntt-tourism/cover.jpg"
+imageCaption: "My showcase version of the demo, 15 August 2024 (interface in Spanish). Forecast for each of the 46 zones: green is a normal day, amber 1.5 times and red twice or more."
+status: complete
+date: 2026-10-16
+---
+
+## Challenge
+
+NTT DATA proposed the challenge at the TalentUO 2026 Hackathon (University of Oviedo): forecast tourist flows in Asturias. On peak days, places such as the Lakes of Covadonga receive several times the visitors of a normal day: on 15 August 2024, almost four times as many.
+
+We were a team of five. Our answer was an early warning: say in advance which days will be crowded, and where.
+
+## Solution
+
+A model forecasts daily leisure arrivals to each of the 46 mobility zones that cover the 78 municipalities of Asturias. It does not predict a raw count. It predicts how far each day will be from that zone's **normal day**, and a web app turns that ratio into a traffic light:
+
+- **Green:** close to a normal day.
+- **Amber:** 1.5 times a normal day or more.
+- **Red:** twice a normal day or more.
+
+The level is never shown by colour alone: each one also has an icon, a pattern and a word. The app has a full-screen map, a list view, a search box and a card for each zone with the forecast, the days around it and a quieter day to go instead.
+
+The screenshots on this page come from the showcase version I prepared after the hackathon (see *My role*). The model, the data and the forecasts are the team's, unchanged. The team's original app, in the repository linked above, has a different layout.
+
+![Zone card for Cangas de Onís and the Lakes of Covadonga on 15 August 2024: +227 % forecast eight days ahead, +290 % observed.](/projects/ntt-tourism/zone-card.jpg)
+
+*Zone card for Cangas de Onís and the Lakes of Covadonga, 15 August 2024: +227 % over a normal day forecast eight days ahead, +290 % observed.*
+
+## Data and model
+
+- **Target:** daily leisure trips into each zone from the Spanish Ministry of Transport's mobility study (MITMA), compared with a normal day for that zone: the median by weekday in 2024, without July, August or public holidays.
+- **Factors:** calendar and holidays, local events, the archived weather forecast (Open-Meteo) and online interest (Wikipedia page views and search trends).
+- **Two global models**, one for all zones with the zone as a feature: a long-range model (8 days or more ahead, calendar and events only) and a short-range one (1 to 7 days ahead, adding weather forecast and online interest).
+- **No leakage:** to forecast day *d* at horizon *h*, the features only use what was published by *d − h*. Weather is the forecast as it was archived at the time, never the observed weather. An automated test corrupts everything after *d − h* and checks that no feature changes.
+- **Validation** by time blocks on days the model never saw. LightGBM and XGBoost were compared with a rule fixed in advance, and XGBoost was kept.
+
+## Results
+
+Figures from the model's validation output, on days not used for training:
+
+| Configuration | Mean error (WAPE) |
+| --- | --- |
+| Short range, 1–7 days ahead | 9.7 % |
+| Long range, 8 days or more | 9.9 % |
+| Baseline: assume a normal day | 12.9 % |
+
+On saturation days (red) at 1–7 days ahead, the model flags 55 % of them, and 89 % of its red warnings are right.
+
+![Chart from the demo: daily leisure arrivals to Cangas de Onís, observed against forecast eight days ahead, July to December 2024, with the normal day as a dashed line.](/projects/ntt-tourism/validation.jpg)
+
+*Cangas de Onís, July to December 2024: observed arrivals (orange) against the forecast made eight days ahead (blue), on days the model did not see in training. The dashed line is the normal day.*
+
+## Limitations
+
+- **It misses saturation days.** Catching 55 % of them is useful for planning, not enough to rely on alone.
+- **The data is not real time.** MITMA publishes mobility with a delay, so the demo replays August 2024 and compares each forecast with what really happened.
+- **No foreign visitors.** The mobility data does not include them, so they cannot be measured day by day.
+- **Weather data licence.** The Open-Meteo forecast archive is free for non-commercial use only.
+
+## My role
+
+**Team work.** The model, the forecasts and the original web app are the work of the five of us.
+
+**My part.** With a teammate I handled the data side: the demand and mobility sources (MITMA, INE and SADEI), cleaned and prepared to train the model. The other three built the web app; I supported its design and how the data is explained to users. I also got the repository ready to go public: third-party data licences, continuous integration and documentation.
+
+**After the hackathon, on my own.** I made a showcase copy on top of the team's code, with the model and forecasts unchanged: the demo frozen on August 2024, the full-screen map, coast and mountain filters by municipality, a top three of the busiest and quietest zones, better legibility on mobile and a landing page.
+
+![The demo on a phone: the map, the top three busiest zones and a zone card.](/projects/ntt-tourism/mobile.jpg)
+
+*The same demo on a phone: the map, the top three busiest and quietest zones, and a zone card.*
+
+## Links
+
+- [Live demo](https://adrian-fzl-data.github.io/ntt-tourism/): August 2024 replayed with real data, in the browser (interface in Spanish).
+- [Team repository](https://github.com/TalentUO/TalentUO) (MIT licence): model, data pipeline and original web app.
+- [Showcase version](https://github.com/adrian-fzl-data/ntt-tourism): the August 2024 demo and its landing page.

@@ -1,0 +1,39 @@
+---
+title: "Example project: forecasting something that matters"
+summary: "A placeholder entry that shows the article template: how a problem is framed, what data goes in, which methods are used and what comes out."
+tags: ["Time series", "Gradient boosting", "Python", "scikit-learn"]
+repo: "https://github.com/adrian-fzl-data"
+image: "/projects/placeholder.svg"
+imageCaption: "Placeholder figure. Feature importance (left) and calibration of predicted against observed values (right)."
+status: placeholder
+date: 2026-01-15
+---
+
+## Problem
+
+Describe the real-world question in two or three sentences. Who needs the answer, what decision does it change, and what would a good outcome look like? Frame it before mentioning any model.
+
+> Margin-style notes are written as blockquotes.
+
+## Data
+
+Say where the data comes from, how large it is and what you had to fix. A table works well for a quick description:
+
+| Source       | Rows    | Period    | Notes                  |
+| ------------ | ------- | --------- | ---------------------- |
+| Public API   | 120,000 | 2019–2025 | Hourly, 3% missing     |
+| Weather feed | 61,000  | 2019–2025 | Interpolated to hourly |
+
+## Techniques and tools
+
+- **Methods:** baseline, feature engineering, model selection and validation strategy.
+- **Tools:** Python, pandas, scikit-learn, Jupyter.
+- Explain *why* each choice was made, not only what was used.
+
+## Results
+
+Report the headline number with its uncertainty, compare it against the baseline, and state honestly what did not work. Inline code such as `RMSE = 3.2` is styled automatically.
+
+1. What improved over the baseline.
+2. What the model still gets wrong.
+3. What you would try next.
