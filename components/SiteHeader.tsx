@@ -9,6 +9,8 @@ export function SiteHeader({ t }: { t: Dictionary["nav"]; name?: string }) {
   const pathname = usePathname();
   const items = [
     { href: "/", label: t.home, active: pathname === "/" },
+    // Hidden on phones: the header has no room for a third link there
+    { href: "/#about", label: t.about, active: false, wide: true },
     { href: "/projects", label: t.projects, active: pathname.startsWith("/projects") },
   ];
   return (
@@ -23,7 +25,7 @@ export function SiteHeader({ t }: { t: Dictionary["nav"]; name?: string }) {
               key={i.href}
               href={i.href}
               aria-current={i.active ? "page" : undefined}
-              className="mono ulink flex min-h-11 items-center"
+              className={`mono ulink min-h-11 items-center ${"wide" in i ? "hidden sm:flex" : "flex"}`}
               style={{ paddingBottom: 0, backgroundPosition: "0 70%, 0 70%" }}
             >
               {i.label}

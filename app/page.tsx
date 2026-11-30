@@ -102,6 +102,28 @@ export default function Home() {
           </p>
         </figure>
       </div>
+
+      <section aria-labelledby="about" className="wrap rise pb-4 pt-12 lg:pt-16" style={{ ["--d" as string]: 5 }}>
+        <h2 id="about" className="mono text-muted">
+          {t.aboutLabel}
+        </h2>
+        <div className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {t.about.map((item) => (
+            <div key={item.label} className="border-t border-rule pt-3">
+              <h3 className="mono text-muted">{item.label}</h3>
+              <p className="mt-2 max-w-[34rem] text-pretty">{item.text}</p>
+            </div>
+          ))}
+          <div className="border-t border-rule pt-3">
+            <h3 className="mono text-muted">{t.nowLabel}</h3>
+            <ul className="mt-2 grid max-w-[34rem] list-disc gap-1.5 pl-5 marker:text-muted">
+              {t.now.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
     </PageTransition>
   );
 }

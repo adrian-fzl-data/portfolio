@@ -14,6 +14,7 @@ const en = {
   },
   nav: {
     home: "Index",
+    about: "About",
     projects: "Projects",
     skip: "Skip to content",
     menuLabel: "Primary",
@@ -40,6 +41,35 @@ const en = {
     figureAlt:
       "Scatter plot of noisy data points with a smooth fitted curve and uncertainty band.",
     marginNote: "Fitted with local regression. Axes unitless by design.",
+    aboutLabel: "About",
+    about: [
+      {
+        label: "I care about",
+        text: "Understanding what I do before I trust it, especially now that AI handles so much of the job. A number on its own says little: data, metrics and results need context, a goal and the effort behind them.",
+      },
+      {
+        label: "Who decides",
+        text: "Machines can take the routine. Calls that shape a business or affect someone's life belong to a person.",
+      },
+      {
+        label: "Drawn to",
+        text: "No sector yet. Finance, energy, mobility: anywhere a small choice echoes far beyond the spreadsheet. Health, above all: it has always fascinated me, and there's still a long way to go, from the clinic to the lab.",
+      },
+      {
+        label: "Looking for",
+        text: "An internship with real tasks, start to finish, and a team I can learn from.",
+      },
+      {
+        label: "Off the clock",
+        text: "In the boxing gym, or spending quality time with the people close to me.",
+      },
+    ],
+    nowLabel: "Now",
+    now: [
+      "Preparing the HackSTEM AI Safety hackathon (Siemens Energy, 3 December).",
+      "Coming up: a credit-scoring model (classification and regression), the next case study here.",
+      "Going to talks and events to meet professionals from different industries.",
+    ],
   },
   projects: {
     kicker: "Index of work",
