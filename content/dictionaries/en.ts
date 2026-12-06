@@ -66,8 +66,8 @@ const en = {
     ],
     nowLabel: "Now",
     now: [
-      "Preparing the HackSTEM AI Safety hackathon (Siemens Energy, 3 December).",
-      "Coming up: a credit-scoring model (classification and regression), the next case study here.",
+      "Working on a credit-scoring notebook with regression and classification models.",
+      "Building a basic database for an association.",
       "Going to talks and events to meet professionals from different industries.",
     ],
   },
