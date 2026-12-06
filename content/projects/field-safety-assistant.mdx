@@ -1,0 +1,61 @@
+---
+title: "Field Safety Assistant: a go / delay / no-go check for wind-farm work"
+summary: "A team hackathon prototype that tells a wind-farm technician whether a task can be done safely at a given time, by checking the weather forecast against the official limits for that task."
+tags: ["Rules engine", "Data verification", "Weather API", "Hackathon"]
+repo: "https://github.com/pascaupato/Siemens-energy-hackathon"
+image: "/projects/field-safety-assistant/cover.jpg"
+imageCaption: "Technician check screen. Left: NO-GO for a blade swap tomorrow, because gusts (13.1 m/s) exceed the limit (12). Right: DELAY for a blade repair today, with the next safe window."
+status: complete
+date: 2026-12-03
+---
+
+## Challenge
+
+HackSTEM AI Safety 2026 was an online hackathon. The organisers set the challenge and provided weather data through their own API. We were a team of five (Team 2, Spain).
+
+The people we built for work on wind farms. A field technician, at the foot of the tower or up it, looks at the next 24 hours. A park manager plans the next five days, the work orders and the crew. The question is the same for both: can I do this task, at this site, at this time, safely?
+
+## Solution
+
+The technician picks a task, for example a blade repair, and a time, or asks in plain language ("Can I do the blade replacement tomorrow at 10?"). Fixed rules compare the forecast, on a 10-minute grid, with the official limits for that task over the whole duration of the job: wind, gusts, lightning, rain, ice, temperature, humidity and working hours.
+
+The answer is one of three:
+
+- **GO**, with the latest time to start.
+- **DELAY**, with the next safe window and a button to move the job there.
+- **NO-GO**, with the reason: the value against the limit.
+
+If data is missing, the app gives no verdict. While a technician is on the tower they can raise an alert, for example ice, with a photo. A control room receives it and can order them down, and everything is logged.
+
+The AI never decides. It only helps to understand the question and to explain the answer, and every verdict says that the final decision belongs to a person, the supervisor.
+
+![Technician question typed in plain language, "Can I do the blade replacement tomorrow at 10?", and the NO-GO answer with the reason and the table of conditions against their limits.](/projects/field-safety-assistant/question.jpg)
+
+*A question in plain language and its answer: NO-GO, because gusts (up to 13.1 m/s) pass the limit (12) and humidity (98 %) passes its limit (92 %). The table checks every condition against its limit.*
+
+## Data and rules
+
+- **Data check:** I verified that the weather data the app uses matches the organisers' API: 8 series, 11,816 values, 0 differences, and no gaps in the 10-minute grid.
+- **Rules and thresholds:** cautious evaluation of time slots; missing data handled as NO_DATA, with readable text in English, Spanish and German; UTC labels and km/h parsing; validation of the pack build; and a safe `/api/pack` endpoint that does not overwrite `app/pack.json`. The 12 official GO / DELAY / NO-GO results did not change and the tests pass.
+- **Thresholds:** a teammate reviewed the 48 official thresholds in `config/thresholds.csv`.
+
+## Limitations
+
+- **Photo analysis is simulated.** It always detects ice at 92 % confidence, and the app labels it SIMULATED. The photo itself is real.
+- **SMS alerts are only an idea.** The "simulate no coverage" button is for the demo.
+- **The server-side AI was off in the demo.** The explanations come from templates tied to the rules; the team had no API key for any model.
+- **2025 data.** The forecast is a fixed set of real 2025 data from the organisers' API (the demo scenario is 15–16 March 2025), not today's forecast.
+- **Example data.** The technicians, work orders and certifications are invented.
+- **It is a prototype** built in a hackathon, not a product in use. It has not been tested with real technicians that I know of, and I make no claim about savings or clients.
+
+## My role
+
+**Team work.** The prototype is the work of the five of us. The other four took the server, the control room and the assistant, the official tests and the what-if feature, the interface and the slides, and the emergency tests and business impact.
+
+**My part.** Data, the rules engine and thresholds, verification of the pack, integration, and the technician screen (Check): no scenario card, a time picker limited to working hours, a 24-hour feasibility bar with "start before HH:MM", details that show only the failing conditions with their limit, a "what if…?" linked to the assistant, and the simulated photo.
+
+I did not build the server, the control room or the assistant, and I did not present the pitch.
+
+## Links
+
+- [Team repository](https://github.com/pascaupato/Siemens-energy-hackathon): the code of the prototype, as the team left it at the end of the hackathon.
